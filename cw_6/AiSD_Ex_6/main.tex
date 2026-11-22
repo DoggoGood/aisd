@@ -235,9 +235,9 @@ to wartość w zupełności wystarczająca.
 \begin{tabular}{|l|p{4cm}|}
 \hline
 \textbf{Implementacja}         & \textbf{Wielkość problemu, czyli długość pręta (N)} \\ \hline
-Rekurencyjna                   &                                                     \\ \hline
-Zstępująca (ze spamiętywaniem) &                                                     \\ \hline
-Wstępująca                     &                                                     \\ \hline
+Rekurencyjna                   & 34                                                    \\ \hline
+Zstępująca (ze spamiętywaniem) & 6380                                                    \\ \hline
+Wstępująca                     & 268799                                                    \\ \hline
 \end{tabular}
 \caption{Tabela pokazuje wielkości problemów (cięcia pręta), które można rozwiązać w sensownym czasie danym podejściem (rekurencyjnym, zstępującym, wstępującym).}
 \label{table:rod_cutter_results}
@@ -248,15 +248,33 @@ Wstępująca                     &                                              
 \begin{tabular}{|l|p{4cm}|}
 \hline
 \textbf{Implementacja}         & \textbf{Wielkość problemu, czyli liczba macierzy (N)} \\ \hline
-Rekurencyjna                   &                                                       \\ \hline
-Zstępująca (ze spamiętywaniem) &                                                       \\ \hline
-Wstępująca                     &                                                       \\ \hline
+Rekurencyjna                   & 21                                                      \\ \hline
+Zstępująca (ze spamiętywaniem) & 3499                                                      \\ \hline
+Wstępująca                     & 5000                                                      \\ \hline
 \end{tabular}
 \caption{Tabela pokazuje wielkości problemów (nawiasowania mnożenia macierzy), które można rozwiązać w sensownym czasie danym podejściem (rekurencyjnym, zstępującym, wstępującym).}
 \label{table:matrix_chain_results}
 \end{table}
 
-\textbf{Komentarz (\underline{przemyślane} wnioski):} \hl{TODO..................}
+\textbf{Komentarz (\underline{przemyślane} wnioski):}
+Dla wartości rekurencyjnej problemu cięcia pręta oszacowałem długość pręta na
+34 (uznałem, że \(10^9\) operacji wykonywane jest w 1 s), ponieważ uznałem,
+że szukanie tej wartości zajęłoby zbyt długo (O($2^n$)).
+W podejściu zstępującym wystąpił stack overflow dla wartości 6380.
+Dla podejścia wstępującego zastosowałem wyszukiwanie binarne i uzyskałem
+wartość 268799, dla której czas wykonywania był bliski ustawionemu limitowi
+20 sekund (\(\pm1\) s).
+
+Dla macierzy postępowałem podobnie. Dla rekurencji oszacowałem złożoność
+jako O($3^n$). Dla podejścia zstępującego rozmiary nie były wystarczająco duże,
+aby wystąpił stack overflow. Dla podejścia wstępującego zastosowałem wyszukiwanie
+binarne.
+
+W implementacji metoda z zapamiętywaniem (zstępująca) jest często
+trochę łatwiejsza w zrozumieniu i implementacji, ale jest podatna na stack
+overflow ze względu na wykorzystywaną rekurencję. Dlatego metody iteracyjne
+mogą być bardziej odporne na duże rozmiary problemu.
+
 
 \subsection{Zadanie 2}
 Proszę uzupełnić implementację metody \verb|reconstructOptimalSolutions()| z~klasy 
@@ -265,6 +283,52 @@ Metoda powinna zwracać przykładowe (prawidłowe) odtworzenie rozwiązania (czy
 reprezentację przedstawiającą kolejność mnożenia macierzy w łańcuchu).
 Przykładowe uruchomienie (wynik) wraz z zaimplementowanym kodem źródłowym tej metody należy
 umieścić w sprawozdaniu.
+
+\begin{lstlisting}[language=Java]
+public String reconstructOptimalSolutions() {
+    int numberOfMatrices = solutions[0].length - 1;
+
+    if (numberOfMatrices == 1) {
+        return "M1";
+    }
+
+    return reconstructOptimalSolutions(1, numberOfMatrices);
+}
+
+private String reconstructOptimalSolutions(
+        int startIndex,
+        int endIndex) {
+    if (startIndex == endIndex) {
+        return "M" + startIndex;
+    }
+
+    int pivotIndex = solutions[startIndex][endIndex];
+    String leftSolution =
+            reconstructOptimalSolutions(startIndex, pivotIndex);
+    String rightSolution =
+            reconstructOptimalSolutions(pivotIndex + 1, endIndex);
+
+    return "(" + leftSolution + "*" + rightSolution + ")";
+}
+\end{lstlisting}
+
+\begin{lstlisting}[language=Java]
+int[] matrixSizes = {30, 35, 15, 5, 10, 20, 25};
+
+MatrixChainOrderBottomUp matrixChain =
+        new MatrixChainOrderBottomUp();
+
+MatrixChainOrderExtendedResult result =
+        matrixChain.findOptimalOrder(matrixSizes);
+
+System.out.println(result.reconstructOptimalSolutions());
+\end{lstlisting}
+
+Przykładowy wynik:
+
+\begin{verbatim}
+((M1*(M2*M3))*((M4*M5)*M6))
+\end{verbatim}
 
 \subsection{Zadanie 3}
 Proszę wykonać implementację (w klasie 
