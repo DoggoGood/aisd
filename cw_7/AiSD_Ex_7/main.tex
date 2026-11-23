@@ -1,0 +1,249 @@
+\documentclass[twoside]{article}
+\usepackage{graphicx}
+\usepackage{polski}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{epigraph}
+\usepackage{listings}
+\usepackage{soul}
+\usepackage{color}
+\usepackage{multirow}
+\usepackage{subcaption}
+\usepackage{fancyvrb}
+\usepackage{hyperref}
+
+
+\title{AiSD Ex. 7 (Pon., Wt.)}
+\author{\hl{Mateusz Kamieniecki}}
+\date{\today}
+
+\lstset{
+    numbers=left
+}
+
+\makeatletter
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhead{}
+\fancyhead[L]{\@title}
+\fancyhead[R]{\@author}
+\fancyhead[C]{\@date}
+
+\cfoot{\thepage\ / \pageref{LastPage}}
+
+
+\newpage
+
+\section{Wprowadzenie}
+Zagadnienia teoretyczne do tego ćwiczenia są na tyle obszerne, że próba ich streszczania w tym 
+miejscu byłaby nieudana i jednocześnie niewystarczająca.
+Bazować będziemy na wiedzy z wykładów. 
+Kilka elementów przypomnimy i~dopowiemy sobie na początku zajęć. 
+A dla tych, którzy odczuwają braki w zrozumieniu tematu, niezmiennie odsyłam do 
+\textit{Wprowadzenia do algorytmów} T. Cormena, C. Leisersona, R. Rivesta, C. Steina.
+
+\newpage
+
+\section{Zadania}
+
+\subsection{Zadanie 0}
+Proszę, analogicznie jak przy poprzednich ćwiczeniach,
+uporządkować swoje repozytorium, aby organizacja projektów wyglądała jak poniżej. 
+Oczywiście w tej strukturze mogą znajdować się również inne katalogi i pliki, ale proszę
+dokładnie odwzorować przedstawiony porządek projektów -- dla uproszczenia zapisu w tym dokumencie
+wyświetlanie poprzednich ćwiczeń zostało zredukowane do wyświetlania głównych katalogów.
+
+\begin{verbatim}
+.korzeń_repozytorium
++-- CW_0
++-- CW_1
++-- CW_2
++-- CW_3
++-- CW_4
++-- CW_5
++-- CW_6
++-- CW_7
+    +-- AiSD2026ZEx7
+        +-- pom.xml        
+\end{verbatim}
+
+\newpage
+
+\subsection{Zadanie 1}
+Korzystając z kodu źródłowego, należy uzupełnić implementację metody \verb|findWayOutOfMaze(...)|
+w klasach: \verb|BfsMazeTxtWayOutSearcher|, \verb|DfsMazeTxtWayOutSearcher|
+(w pakietach wewnątrz: \verb|pl.edu.pw.ee.aisd2026zex7.graphsearch|).
+
+\textbf{(A)} Należy zaimplementować dwa podejścia (przeszukiwanie wszerz oraz przeszukiwanie 
+w głąb) do odnalezienia wyjścia z labiryntu.
+Labirynt dany jest jako tablica o rozmiarach $N x M$, a poszczególne komórki są ścianą lub drogą 
+(oznaczone odpowiednio jako \verb|1| i \verb|0|), co zobrazowano na 
+rys. \ref{fig:example_maze_visualisation}.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/Labirynt_AiSD_Ex7.png}
+    \caption{Przykładowa wizualizacja labiryntu pokazująca ściany i drogę, odpowiednio: 1, 0.}
+    \label{fig:example_maze_visualisation}
+\end{figure}
+
+\textbf{(B)} Dotarcie do granicy planszy (tablicy) powinno być utożsamiane ze znalezieniem wyjścia.
+
+\textbf{(C)} Metoda \verb|findWayOutOfMaze(...)| powinna zwrócić długość pierwszej znalezionej 
+drogi  prowadzącej od wejścia do wyjścia. 
+Długość drogi jest równa liczbie pól, na których stanęliśmy.
+
+\textbf{(D)} Proszę potwierdzić prawidłowość swoich implementacji, poprawiają metody testowe w 
+klasach: \verb|BfsMazeTxtWayOutSearcherTest|, \verb|DfsMazeTxtWayOutSearcherTest|.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|l|l|}
+\hline
+Lp. & Dane               & Wynik BFS & Wynik DFS \\ \hline
+1.  & maze\_21\_21.txt   &           &           \\ \hline
+2.  & maze\_201\_201.txt &           &           \\ \hline
+\end{tabular}
+\caption{Wyniki (najkrótsze, pierwsze znalezione odległości od wejścia do wyjścia) dla algorytmów 
+przeszukiwania wszerz i przeszukiwania w głąb.}
+\label{tab:bfs_dfs_results}
+\end{table}
+
+\textbf{(E)} Na podstawie uzyskanych wyników, proszę uzupełnić tabelę \ref{tab:bfs_dfs_results}.
+
+\textbf{(F)} Proszę zastanowić się indywidualnie (\underline{proszę nie zapisywać odpowiedzi}),
+czy uzyskane wartości dla tych samych danych mogłyby być inne, gdyby prawidłową implementację tych
+samych algorytmów (BFS, DFS) wykonała inna osoba?
+
+\subsection{Zadanie 2}
+W ISOD-zie, jako załącznik do tego ćwiczenia, dany jest plik \verb|stolice.txt|.
+Plik zawiera informację o odległościach pomiędzy wybranymi miastami Europy.
+
+\textbf{(A)} Proszę ,,ręcznie'' wyznaczyć minimalne drzewo rozpinające zbudowane na grafie 
+reprezentującym dane z pliku \verb|stolice.txt|.
+Wynikowe drzewo powinno być osadzone w realiach (np. WGS 84), dlatego jako tło sugeruję
+wykorzystać mapę Europy (\href{https://www.mapcustomizer.com/}{to mogę polecić} do szybkiego zaznaczenia wszystkich miast na mapie).
+
+\textbf{(B)} Wynikowy graf proszę załączyć poniżej (rys. \ref{fig:result_mst_graph}).
+
+\textbf{(C)} \textbf{Wynikowa odległość wynosi:} \hl{TODO}.
+
+\textbf{(D)} Poniżej proszę napisać, który algorytm został wykorzystany do wyznaczenia minimalnego 
+drzewa rozpinającego.
+Proszę \underline{krótko uzasadnić} dokonany wybór.
+
+\textbf{Odpowiedź wraz uzasadnieniem wyboru algorytmu:} \hl{TODO..........}.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\linewidth]{example-image}
+    \caption{Wynikowe minimalne drzewo rozpinające zbudowane na danych z~pliku ,,stolice.txt''.}
+    \label{fig:result_mst_graph}
+\end{figure}
+
+
+\subsection{Zadanie 3}
+\textbf{(A)} Analizując kod z klasy \verb|BellmanFord| 
+(\verb|pl.edu.pw.ee.aisd2026zex7| \newline \verb|.shortestpaths.singlesource.bellmanford|),
+proszę narysować (rys. \ref{fig:bellman_ford_graphs}) po jednym przykładowym grafie składającym 
+się z \textbf{10 wierzchołków}, dla którego algorytm Bellmana-Forda:
+
+\begin{itemize}
+    \item będzie działał najszybciej;
+    \item będzie działał najwolniej;
+    \item wykona dokładnie trzy iteracje (trzy wejścia do głównej pętli).
+\end{itemize}
+
+\begin{figure}
+    \centering
+
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=1\textwidth]{example-image-a}
+        \caption[]{{Graf, dla którego działa najszybciej}}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=1\textwidth]{example-image-b}
+        \caption[]{{Graf, dla którego działa najwolniej}}
+    \end{subfigure}
+    \vskip\baselineskip
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=1\textwidth]{example-image-c}
+        \caption[]{{Graf, dla którego wykona dokładnie 3 iteracje}}
+    \end{subfigure}
+
+    \label{fig:bellman_ford_graphs}
+    \caption{Przedstawione są przykładowe grafy (będące odpowiedzią do zadania), pokazujące 
+    warianty, gdy algorytm Bellmana-Forda: (a) będzie działał najkrócej; (b) będzie działał najdłużej, (c) wykona dokładnie trzy iteracje w pętli głównej (najbardziej zewnętrznej).}
+        
+\end{figure}
+
+\textbf{(B)} Proszę w tabeli \ref{tab:bellman_ford_justification} krótko (jednym zdaniem) 
+uzasadnić wykonane przykłady.
+
+\textbf{(C)} Ile jest takich grafów, które przy \textbf{10 wierzchołkach} zatrzymają się po 
+trzecim obiegu głównej pętli?
+Proszę przyjąć, że dysponujemy tymi samymi 10 wierzchołkami, ale krawędzie je łączące mogą 
+się zmieniać (w kolejnych grafach).
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+Lp. & Typ                     & Jedno zdanie uzasadnienia \\ \hline
+1.  & Najszybciej             &                           \\ \hline
+2.  & Najwolniej              &                           \\ \hline
+3.  & Dokładnie trzy iteracje &                           \\ \hline
+\end{tabular}
+\caption{Uzasadnienie spełnienia warunków przez przygotowane grafy.}
+\label{tab:bellman_ford_justification}
+\end{table}
+
+\subsection{Zadanie 4}
+Bazując na znajomości działania algorytmu Floyda-Warshalla, proszę uzupełnić wybrane komórki w 
+macierzach połączeń (z kolejnych iteracji, rys \ref{fig:floydwarshall_iterations}),
+zakładając, że dany jest graf przedstawiony przy pomocy listy sąsiedztwa.
+
+\begin{verbatim}
+A -> B (2) -> E (4)
+B -> C (3)
+C -> E (1) -> D (5)
+D -> A (8)
+E -> D (7)
+\end{verbatim}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\linewidth]{images/Floyd_Warshall.png}
+    \caption{Grafika przedstawia kolejne iteracje wypełniania macierzy odległości algorytmu 
+    Floyda-Warshalla. Komórki z żółtym tłem należy uzupełnić samodzielnie.}
+    \label{fig:floydwarshall_iterations}
+\end{figure}
+
+\subsection{Zadanie 5}
+Proszę narysować (jak wygląda) kopciec Fibonacciego na poszczególnych etapach zgodnie 
+z ustaleniami z wykładu lub zajęć (ustaliliśmy, że wstawiamy nowy węzeł na lewo od 
+najmniejszego korzenia). 
+Miejsce na grafiki (obrazki) należy stworzyć sobie samodzielnie.
+
+\begin{itemize}
+    \item Etap 1.: Do pustego kopca Fibonacciego wstawiono kolejno wartości: 5, 7, 6, 1, 8, 2, 13.
+    \item Etap 2.: Z kopca usunięto najmniejszą wartość.
+    \item Etap 3.: Następnie zmieniono (zmniejszono) wartość węzła "6" na "1".
+\end{itemize}
+\section{Na zakończenie}
+To już prawie koniec, ale ciągle nie wolno nam zapomnieć, że:
+\begin{itemize}
+    \item wszystkie zmiany (cały kod źródłowy) muszą trafić do repozytorium.    
+    A~ostatnią zmianę (\textit{commit}) należy oznaczyć tagiem ze znacznikiem czasowym \textbf{CW\_7\_FINAL};    
+    \item końcową wersję tego dokumentu (PDF) należy umieścić w ISOD-zie.
+\end{itemize}
+
+
+
+\end{document}
