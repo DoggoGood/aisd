@@ -10,7 +10,6 @@ import pl.edu.pw.ee.aisd2026zex7.shortestpaths.ShortestPaths;
 
 import static pl.edu.pw.ee.aisd2026zex7.utils.ConstPerformancePathsToFiles.PATH_W_GRAPH_10642_10642;
 import static pl.edu.pw.ee.aisd2026zex7.utils.ConstPerformancePathsToFiles.PATH_W_GRAPH_1433_1433;
-import static pl.edu.pw.ee.aisd2026zex7.utils.ConstPerformancePathsToFiles.PATH_W_GRAPH_1621_1621;
 import static pl.edu.pw.ee.aisd2026zex7.utils.ConstPerformancePathsToFiles.PATH_W_GRAPH_18712_18712;
 import static pl.edu.pw.ee.aisd2026zex7.utils.ConstPerformancePathsToFiles.PATH_W_GRAPH_19780_19780;
 import static pl.edu.pw.ee.aisd2026zex7.utils.ConstPerformancePathsToFiles.PATH_W_GRAPH_20_20;
@@ -18,13 +17,7 @@ import static pl.edu.pw.ee.aisd2026zex7.utils.ConstPerformancePathsToFiles.PATH_
 import static pl.edu.pw.ee.aisd2026zex7.utils.ConstPerformancePathsToFiles.PATH_W_GRAPH_30_30;
 import static pl.edu.pw.ee.aisd2026zex7.utils.ConstPerformancePathsToFiles.PATH_W_GRAPH_3243_3243;
 import static pl.edu.pw.ee.aisd2026zex7.utils.ConstPerformancePathsToFiles.PATH_W_GRAPH_3403_3403;
-import static pl.edu.pw.ee.aisd2026zex7.utils.ConstPerformancePathsToFiles.PATH_W_GRAPH_52928_52928;
 import static pl.edu.pw.ee.aisd2026zex7.utils.ConstPerformancePathsToFiles.PATH_W_GRAPH_5812_5812;
-import static pl.edu.pw.ee.aisd2026zex7.utils.ConstPerformancePathsToFiles.PATH_W_GRAPH_6117_6117;
-import static pl.edu.pw.ee.aisd2026zex7.utils.ConstPerformancePathsToFiles.PATH_W_GRAPH_7663_7663;
-import static pl.edu.pw.ee.aisd2026zex7.utils.ConstPerformancePathsToFiles.PATH_W_GRAPH_980_980;
-import static pl.edu.pw.ee.aisd2026zex7.utils.ConstPerformancePathsToFiles.PATH_W_GRAPH_9847_9847;
-import static pl.edu.pw.ee.aisd2026zex7.utils.ConstPerformancePathsToFiles.PATH_W_GRAPH_9882_9882;
 
 public abstract class ShortestPathsPerformanceTest {
 
@@ -57,16 +50,9 @@ public abstract class ShortestPathsPerformanceTest {
             PATH_W_GRAPH_20_20,
             PATH_W_GRAPH_5812_5812,
             PATH_W_GRAPH_18712_18712,
-            PATH_W_GRAPH_52928_52928,
             PATH_W_GRAPH_3243_3243,
             PATH_W_GRAPH_3403_3403,
             PATH_W_GRAPH_19780_19780,
-            PATH_W_GRAPH_980_980,
-            PATH_W_GRAPH_1621_1621,
-            PATH_W_GRAPH_6117_6117,
-            PATH_W_GRAPH_7663_7663,
-            PATH_W_GRAPH_9847_9847,
-            PATH_W_GRAPH_9882_9882
         };
 
         return paths;

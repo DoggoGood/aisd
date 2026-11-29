@@ -33,6 +33,10 @@ public class DijkstraV2 extends ShortestPaths {
         while (!queue.isEmpty()) {
             currentVerticeId = queue.poll();
 
+            if (distances[currentVerticeId] == Integer.MAX_VALUE) {
+                break;
+            }
+
             updateNearestDistances(currentVerticeId);
         }
 

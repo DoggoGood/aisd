@@ -37,6 +37,12 @@ public class BellmanFord extends ShortestPaths {
                 for (int neighbourId : graph.getNeighbours(verticeId)) {
 
                     edgeWeight = graph.getWeight(verticeId, neighbourId);
+
+                    // Dodane, bo distance[veritceId] może się przepełniać
+                    if (distance[verticeId] == Integer.MAX_VALUE) {
+                        continue;
+                    }
+
                     newDistance = distance[verticeId] + edgeWeight;
 
                     if (newDistance < distance[neighbourId]) {

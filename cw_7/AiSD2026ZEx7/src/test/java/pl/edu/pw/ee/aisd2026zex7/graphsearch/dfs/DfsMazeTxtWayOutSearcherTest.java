@@ -25,8 +25,7 @@ public class DfsMazeTxtWayOutSearcherTest extends MazeTxtWayOutSearcherTest {
         int resultPathLength = mazeSearcher.findWayOutOfMaze(pathToMazeFile, startX, startY);
 
         // then
-        int expectedLength = -1;
-        assert false; // TODO: validate and fix expectedLength
+        int expectedLength = 47;
 
         assertThat(resultPathLength)
                 .isEqualTo(expectedLength);
@@ -45,8 +44,7 @@ public class DfsMazeTxtWayOutSearcherTest extends MazeTxtWayOutSearcherTest {
         int resultPathLength = mazeSearcher.findWayOutOfMaze(pathToMazeFile, startX, startY);
 
         // then
-        int expectedLength = -2;
-        assert false; // TODO: validate and fix expectedLength
+        int expectedLength = 747;
 
         assertThat(resultPathLength)
                 .isEqualTo(expectedLength);

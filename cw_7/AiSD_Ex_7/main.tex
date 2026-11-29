@@ -103,8 +103,8 @@ klasach: \verb|BfsMazeTxtWayOutSearcherTest|, \verb|DfsMazeTxtWayOutSearcherTest
 \begin{tabular}{|l|l|l|l|}
 \hline
 Lp. & Dane               & Wynik BFS & Wynik DFS \\ \hline
-1.  & maze\_21\_21.txt   &           &           \\ \hline
-2.  & maze\_201\_201.txt &           &           \\ \hline
+1.  & maze\_21\_21.txt   & 47        & 47        \\ \hline
+2.  & maze\_201\_201.txt & 747       & 747       \\ \hline
 \end{tabular}
 \caption{Wyniki (najkrótsze, pierwsze znalezione odległości od wejścia do wyjścia) dla algorytmów 
 przeszukiwania wszerz i przeszukiwania w głąb.}
@@ -128,17 +128,17 @@ wykorzystać mapę Europy (\href{https://www.mapcustomizer.com/}{to mogę poleci
 
 \textbf{(B)} Wynikowy graf proszę załączyć poniżej (rys. \ref{fig:result_mst_graph}).
 
-\textbf{(C)} \textbf{Wynikowa odległość wynosi:} \hl{TODO}.
+\textbf{(C)} \textbf{Wynikowa odległość wynosi:} 6122.
 
 \textbf{(D)} Poniżej proszę napisać, który algorytm został wykorzystany do wyznaczenia minimalnego 
 drzewa rozpinającego.
 Proszę \underline{krótko uzasadnić} dokonany wybór.
 
-\textbf{Odpowiedź wraz uzasadnieniem wyboru algorytmu:} \hl{TODO..........}.
+\textbf{Odpowiedź wraz uzasadnieniem wyboru algorytmu:} Użyłem algorytmu Kruskala, ponieważ tutaj były dane nam od razu koszty krawędzi, nie musiałem wtedy znajdywać minimalnej krawędzi dla wierzchołka, mogłem po prostu posortować wszystkie krawędzie i od tego budować minimalne drzewo rozpinające.
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=1\linewidth]{example-image}
+    \includegraphics[width=\textwidth]{\detokenize{images/minimum spanning tree.png}}
     \caption{Wynikowe minimalne drzewo rozpinające zbudowane na danych z~pliku ,,stolice.txt''.}
     \label{fig:result_mst_graph}
 \end{figure}
@@ -159,27 +159,27 @@ się z \textbf{10 wierzchołków}, dla którego algorytm Bellmana-Forda:
 \begin{figure}
     \centering
 
-    \begin{subfigure}[b]{0.49\textwidth}
+    \begin{subfigure}[b]{0.92\textwidth}
         \centering
-        \includegraphics[width=1\textwidth]{example-image-a}
+        \includegraphics[width=\linewidth]{\detokenize{images/no edges.png}}
         \caption[]{{Graf, dla którego działa najszybciej}}
     \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.49\textwidth}
+
+    \begin{subfigure}[b]{0.92\textwidth}
         \centering
-        \includegraphics[width=1\textwidth]{example-image-b}
+        \includegraphics[width=\linewidth]{\detokenize{images/path.png}}
         \caption[]{{Graf, dla którego działa najwolniej}}
     \end{subfigure}
-    \vskip\baselineskip
-    \begin{subfigure}[b]{0.49\textwidth}
+
+    \begin{subfigure}[b]{0.92\textwidth}
         \centering
-        \includegraphics[width=1\textwidth]{example-image-c}
+        \includegraphics[width=\linewidth]{\detokenize{images/three iterations.png}}
         \caption[]{{Graf, dla którego wykona dokładnie 3 iteracje}}
     \end{subfigure}
 
-    \label{fig:bellman_ford_graphs}
     \caption{Przedstawione są przykładowe grafy (będące odpowiedzią do zadania), pokazujące 
     warianty, gdy algorytm Bellmana-Forda: (a) będzie działał najkrócej; (b) będzie działał najdłużej, (c) wykona dokładnie trzy iteracje w pętli głównej (najbardziej zewnętrznej).}
+    \label{fig:bellman_ford_graphs}
         
 \end{figure}
 
@@ -191,14 +191,20 @@ trzecim obiegu głównej pętli?
 Proszę przyjąć, że dysponujemy tymi samymi 10 wierzchołkami, ale krawędzie je łączące mogą 
 się zmieniać (w kolejnych grafach).
 
+Takich grafów jest nieskończenie wiele, samym podmienianiem wartości wag
+krawędzi można tworzyć nieskończenie wiele różnych grafów, które zatrzymają
+się po tezeciej iteracji. Można też wybrać 3 inne wierzchołki, które tworzą
+ścieżkę malejącą ze źródłem w największym wierchołku lub dodawać połączenia do
+wierchołków, które nie są w spójnej gdzie jest źródło.
+
 \begin{table}[h!]
 \centering
-\begin{tabular}{|l|l|l|}
+\begin{tabular}{|p{0.08\linewidth}|p{0.25\linewidth}|p{0.54\linewidth}|}
 \hline
 Lp. & Typ                     & Jedno zdanie uzasadnienia \\ \hline
-1.  & Najszybciej             &                           \\ \hline
-2.  & Najwolniej              &                           \\ \hline
-3.  & Dokładnie trzy iteracje &                           \\ \hline
+1. & Najszybciej & Graf bez krawędzi: w pierwszej iteracji nic się nie poprawia, więc od razu działa leave early. \\ \hline
+2. & Najwolniej & Ścieżka 10--9--...--1 ze startem w 10: wierzchołki są przetwarzane rosnąco, więc w każdej iteracji poprawia się tylko jeden wierzchołek (10 iteracji). \\ \hline
+3. & Dokładnie trzy iteracje & Ścieżka 10--9--8 ze startem w 10: iteracje 1 i 2 poprawiają po jednym wierzchołku, a w trzeciej nic się nie zmienia i działa leave early. \\ \hline
 \end{tabular}
 \caption{Uzasadnienie spełnienia warunków przez przygotowane grafy.}
 \label{tab:bellman_ford_justification}
@@ -219,7 +225,7 @@ E -> D (7)
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=1\linewidth]{images/Floyd_Warshall.png}
+    \includegraphics[width=1\linewidth]{images/Floyd_Warshall_done.png}
     \caption{Grafika przedstawia kolejne iteracje wypełniania macierzy odległości algorytmu 
     Floyda-Warshalla. Komórki z żółtym tłem należy uzupełnić samodzielnie.}
     \label{fig:floydwarshall_iterations}
@@ -236,6 +242,28 @@ Miejsce na grafiki (obrazki) należy stworzyć sobie samodzielnie.
     \item Etap 2.: Z kopca usunięto najmniejszą wartość.
     \item Etap 3.: Następnie zmieniono (zmniejszono) wartość węzła "6" na "1".
 \end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{images/etap1.png}
+    \caption{Kopiec Fibonacciego po wstawieniu wartości 5, 7, 6, 1, 8, 2, 13.}
+    \label{fig:fibonacci_heap_stage1}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/etap2.png}
+    \caption{Kopiec Fibonacciego po usunięciu minimum.}
+    \label{fig:fibonacci_heap_stage2}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/etap3.png}
+    \caption{Kopiec Fibonacciego po zmniejszeniu wartości węzła z 6 do 1.}
+    \label{fig:fibonacci_heap_stage3}
+\end{figure}
+
 \section{Na zakończenie}
 To już prawie koniec, ale ciągle nie wolno nam zapomnieć, że:
 \begin{itemize}

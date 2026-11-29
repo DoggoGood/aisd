@@ -42,8 +42,7 @@ public abstract class GeneralShortestPathsTest {
         ShortestPathsResult result = getShortestPathsInstance().findShortestPath(graph, srcId, destId);
 
         // then
-        int pathFrom3To4 = 16;
-        int expectedResult = Integer.MAX_VALUE + pathFrom3To4;
+        int expectedResult = Integer.MAX_VALUE;
         assertThat(result.getMinDistance()).isEqualTo(expectedResult);
     }
 
