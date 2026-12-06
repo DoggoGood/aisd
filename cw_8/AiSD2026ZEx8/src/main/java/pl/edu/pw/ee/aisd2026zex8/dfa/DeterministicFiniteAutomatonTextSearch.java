@@ -1,24 +1,24 @@
 package pl.edu.pw.ee.aisd2026zex8.dfa;
 
 import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.io.IOException;
+import java.io.Reader;
+
 import static java.lang.Integer.min;
-import static java.lang.String.format;
+
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
-import static java.util.logging.Level.SEVERE;
-import java.util.logging.Logger;
+
+import pl.edu.pw.ee.aisd2026zex8.services.DfaSearcher;
+
 import static java.util.stream.Collectors.toList;
 
-public class DeterministicFiniteAutomatonTextSearch {
+public class DeterministicFiniteAutomatonTextSearch implements DfaSearcher {
 
-    private static final Logger LOG = Logger.getLogger(DeterministicFiniteAutomatonTextSearch.class.getName());
-
-    private class Key {
+    private static class Key {
 
         private final int state;
         private final char sign;
@@ -38,13 +38,9 @@ public class DeterministicFiniteAutomatonTextSearch {
             if (this == other) {
                 return true;
             }
-            if (isNull(other)) {
+            if (isNull(other) || !(other instanceof Key)) {
                 return false;
             }
-            if (!(other instanceof Key)) {
-                return false;
-            }
-
             Key otherKey = (Key) other;
 
             return state == otherKey.state
@@ -54,18 +50,16 @@ public class DeterministicFiniteAutomatonTextSearch {
     }
 
     private final String pattern;
-    private final String pathToFile;
     private Map<Key, Integer> transMap;
 
-    public DeterministicFiniteAutomatonTextSearch(String pattern, String pathToFile) {
+    public DeterministicFiniteAutomatonTextSearch(String pattern) {
         validateInput(pattern);
-
         this.pattern = pattern;
-        this.pathToFile = pathToFile;
         buildTransitionMatrix();
     }
 
-    public int findFirst() {
+    @Override
+    public int findFirst(Reader input) throws IOException {
         int acceptedState = pattern.length();
         int result = -1;
 
@@ -73,40 +67,63 @@ public class DeterministicFiniteAutomatonTextSearch {
         int sign;
         int i = 0;
 
-        try (FileReader fReader = new FileReader(pathToFile); BufferedReader reader = new BufferedReader(fReader)) {
+        BufferedReader reader = new BufferedReader(input);
 
-            while ((sign = reader.read()) != - 1) {
+        while ((sign = reader.read()) != -1) {
 
-                state = transMap.get(new Key(state, (char) sign));
-                if (state == null) {
-                    state = 0;
-                }
-
-                if (state == acceptedState) {
-                    result = i - acceptedState + 1;
-                    break;
-                }
-
-                i++;
+            state = transMap.get(new Key(state, (char) sign));
+            if (state == null) {
+                state = 0;
             }
 
-        } catch (FileNotFoundException e) {
-            LOG.log(SEVERE, format("Not found file in path [pathToFile: %s].", pathToFile), e);
+            if (state == acceptedState) {
+                result = i - acceptedState + 1;
+                break;
+            }
 
-        } catch (IOException e) {
-            LOG.log(SEVERE, format("Something goes wrong during reading file [pathToFile: %s]", pathToFile), e);
+            i++;
         }
 
         return result;
     }
 
-    public int[] findAll() {
-        throw new RuntimeException("Not implemented yet! TODO!");
+    @Override
+    public int[] findAll(Reader input) throws IOException {
+        int acceptedState = pattern.length();
+        List<Integer> result = new ArrayList<>();
+
+        Integer state = 0;
+        int sign;
+        int i = 0;
+
+        BufferedReader reader = new BufferedReader(input);
+
+        while ((sign = reader.read()) != -1) {
+
+            state = transMap.get(new Key(state, (char) sign));
+            if (state == null) {
+                state = 0;
+            }
+            if (state == acceptedState) {
+                result.add(i - acceptedState + 1);
+            }
+            i++;
+        }
+
+        int[] res = new int[result.size()];
+        for (int j = 0; j < result.size(); j++) {
+            res[j] = result.get(j);
+        }
+
+        return res;
     }
 
-    private void validateInput(String txt) {
-        if (txt == null) {
-            throw new IllegalArgumentException("Input text cannot be null!");
+    private void validateInput(String pattern) {
+        if (pattern == null) {
+            throw new IllegalArgumentException("Pattern cannot be null!");
+        }
+        if (pattern.isEmpty()) {
+            throw new IllegalArgumentException("Pattern cannot be empty!");
         }
     }
 
