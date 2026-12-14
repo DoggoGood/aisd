@@ -1,0 +1,48 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{polski}
+\usepackage{soul}
+
+\title{Notatkia do projektu AISD}
+\author{\hl{Mateusz Kamieniecki}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+
+\section{Wymagania funkcjonalne i niefunkcjonalne, pomysły do wymagań}
+\subsection{Dane z plikow}
+Dane z plików będą wczytywane do programu i procesowane, tak aby nie było
+wszystkich danych w jednej strukturze w jednym momencie. Może dać jakieś id do
+dróg, aby można było sobie łączyć dane z powrotem, jak np się jakoś posortuje.
+
+\subsection{Najkrótsza droga}
+linijek w \textit{drogi\_bdot10.txt} jest 6795631, co szacucąc, że to są
+wszystkie różne drogi, to algorytm dijkstry będzie miał złożonność $ElogV =
+6795631*log(13591262) = 6795631 * 24 = 163095144$, co przyjmując $10^9$
+operacji na sekundę daje nam $0,16$ sekund na znalezienie najkrótszej drogi
+używając dijkstry z kopcem, co jest wystarczające. Jeszcze będzie trzeba
+przeporwadzić analizę, ile jest różnych wierzchołków w danych, aby zobaczyć czy
+bardziej się opłaca tutaj użyć kopca fibonnaciego. 
+
+odzyskiwanie najkrótszej drogi można robić za pomocą tablicy poprzedników.
+
+\subsection{Wizualizacja}
+Tutaj jeszcze się nie zastanawiałem z czego skorzystać, ale można mieć załączoną jakąś prostą mapkę i wyliczać punkty za pomocą szerokości i wysokości geograficznej.
+
+Wyświetlenie po kliknięciu kursorem, na razie naiwne wyszukiwanie, nie wiem jeszcze czy jest lepszy na to sposób.
+
+Symulacja przechodzenia przez trasę będzie psuła najkrótszą drogę (jak będę
+chciał jakoś dynamicznie wyświetlać pozostałą długość) jak się zejdzie z
+najkrótszej drogi. Nie wiem czy to będę implementować w taki sposób czy tylko
+przejście najkrótszą trasą. Na razie to by potrzebowało trzymać najkrótsze
+trasy od wszystkich wierchołków do wszystkich innych.
+
+\subsection{Zarządzanie pamięcią}
+szacując, że wierchołków jest na razie 13591262 (każde połączenie ma 2 nowe wierchołki), to trzymanie lon i lat dla każdego wierchołka w double daje nam $13591262 * 2 * 8 = 217460192$ bajtów, czyli około 217 MB, co jest dość sporo, ale nie jest to jakaś tragedia.
+
+
+
+\end{document}
