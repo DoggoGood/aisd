@@ -1,0 +1,69 @@
+package com.doggogood.io;
+
+import java.io.*;
+import java.util.Arrays;
+
+final class CsvReader {
+
+    private final InputStream in;
+    private final byte[] buf = new byte[1 << 20]; // 1 MB buffer
+    private int pos, lim;
+
+    int len;
+    byte[] line = new byte[1 << 14]; // 16 KB line buffer
+    int lineNo = 0;
+
+    CsvReader(File f) throws IOException {
+        in = new FileInputStream(f);
+    }
+     
+    boolean next() throws IOException {
+        pos = 0;
+        boolean anyRead = false;
+        while(true) {
+            if (pos == lim) {
+                lim = in.read(buf, 0, buf.length);
+                pos = 0;
+                // EOF handling
+                if (lim <= 0) {
+                    lim = 0;
+                    // in case there is no \n at end of file, we still want to return true for the last line
+                    if (!anyRead) {
+                        return false;
+                    }
+                    break;
+                }
+            }
+            anyRead = true;
+            int start = pos;
+            while (pos < lim && buf[pos] != '\n') {
+                pos++;
+            }
+            int n = pos - start;
+            // if not possible to fit in line, then resize, should be very rare, but better to be safe
+            if (len + n > line.length) {
+                line = Arrays.copyOf(line, Math.max(line.length * 2, len + n));
+            }
+            // copy bytes from buf to line, copy to line starting at len in case when \n was not found and we need to read more bytes from buf
+            System.arraycopy(buf, start, line, len, n);
+            len += n;
+            // step over \n and finish reading line
+            if (pos < lim) {
+                pos++;
+                break;
+            }
+        }
+        // Excel check to fix EF BB BF at start of file, which is the UTF-8 BOM (Byte Order Mark)
+        if (lineNo == 0 && len >= 3 && (line[0] & 0xFF) == 0xEF && (line[1] & 0xFF) == 0xBB && (line[2] & 0xFF) == 0xBF) {
+            System.arraycopy(line, 3, line, 0, len - 3);
+            len -= 3;
+        }
+        // Windows check to remove \r at end of line, which is the carriage return character
+        if (len > 0 && line[len - 1] == '\r') {
+           len--;
+        }
+        lineNo++;
+        //split();
+        return true;
+    }
+}
