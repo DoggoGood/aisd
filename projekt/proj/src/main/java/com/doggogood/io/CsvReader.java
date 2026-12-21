@@ -13,6 +13,12 @@ final class CsvReader {
     byte[] line = new byte[1 << 14]; // 16 KB line buffer
     int lineNo = 0;
 
+    int numOfFields = 0;
+
+    // keep indexes of start and end of each field in line
+    int fieldStarts[] = new int[64];
+    int fieldEnds[] = new int[64];
+
     CsvReader(File f) throws IOException {
         in = new FileInputStream(f);
     }
@@ -63,7 +69,26 @@ final class CsvReader {
            len--;
         }
         lineNo++;
-        //split();
+        split();
         return true;
+    }
+    
+    void split() {
+        numOfFields = 0;
+        int start = 0;
+        for (int i = 0; i <= len; i++) {
+            // splits on ; or at the end of a line
+            if (i == len || line[i] == ';') {
+                // if needed resize
+                if (numOfFields == fieldStarts.length) {
+                    fieldStarts = Arrays.copyOf(fieldStarts, fieldStarts.length * 2);
+                    fieldEnds = Arrays.copyOf(fieldEnds, fieldEnds.length * 2);
+                }
+                fieldStarts[numOfFields] = start;
+                fieldEnds[numOfFields] = i;
+                start = i + 1;
+                numOfFields++;
+            }
+        }
     }
 }
