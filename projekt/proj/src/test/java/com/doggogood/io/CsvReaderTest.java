@@ -1,6 +1,5 @@
 package com.doggogood.io;
 
-
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -13,7 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class CsvReaderTest {
-    @TempDir 
+    @TempDir
     Path dir;
 
     private CsvReader reader(String content) throws IOException {
@@ -21,16 +20,12 @@ public class CsvReaderTest {
         Files.writeString(f, content);
         return new CsvReader(f.toFile());
     }
-
-
-    /**
-     * @throws IOException
-     */
+ 
     @Test
     void should_ReadLinesOneByOne() throws IOException {
         // Given
         CsvReader r = reader("a;b;c\n1;2;3\n");
-        
+
         // Then
         assertTrue(r.next());
         assertEquals("a", r.field(0));
@@ -39,4 +34,49 @@ public class CsvReaderTest {
         assertEquals("1", r.field(0));
         assertFalse(r.next());
     }
+
+    @Test
+    void should_ReadLastLine_WhenNoNewLineAtEnd() throws IOException {
+        // Given
+        CsvReader r = reader("a;b");
+
+        // Then
+        assertTrue(r.next());
+        assertEquals("a", r.field(0));
+        assertEquals("b", r.field(1));
+        assertEquals(2, r.numOfFields);
+        assertFalse(r.next());
+    }
+
+    @Test
+    void should_KeepEmptyFields() throws IOException {
+        // Given
+        CsvReader r = reader("a;;b\n");
+
+        // Then
+        assertTrue(r.next());
+        assertEquals("a", r.field(0));
+        assertEquals("", r.field(1));
+        assertEquals("b", r.field(2));
+        assertEquals(3, r.numOfFields);
+        assertFalse(r.next());
+    }
+
+    @Test
+    void should_RemoveCarriageReturn() throws IOException {
+        // Given
+        CsvReader r = reader("a;b\r\n1;2\r\n");
+
+        // Then
+        assertTrue(r.next());
+        assertEquals("a", r.field(0));
+        assertEquals("b", r.field(1));
+        assertEquals(2, r.numOfFields);
+        assertTrue(r.next());
+        assertEquals("1", r.field(0));
+        assertEquals("2", r.field(1));
+        assertEquals(2, r.numOfFields);
+        assertFalse(r.next());
+    }
+
 }
