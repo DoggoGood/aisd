@@ -1,8 +1,13 @@
 package com.doggogood.io;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 
+/**
+ * Reads a semicolon-separated file one line at a time.
+ * Works on raw bytes, so memory use does not depend on the size of the file.
+ */
 final class CsvReader {
 
     private final InputStream in;
@@ -19,12 +24,27 @@ final class CsvReader {
     int fieldStarts[] = new int[64];
     int fieldEnds[] = new int[64];
 
+    /**
+     * Opens a CSV file for reading.
+     *
+     * @param f file to read
+     * @throws IOException if the file cannot be opened
+     */
     CsvReader(File f) throws IOException {
         in = new FileInputStream(f);
     }
-     
+
+
+    
+    /**
+     * Reads the next line and splits it into fields.
+     * The previous line's data is overwritten.
+     *
+     * @return true if a line was read, false at the end of the file
+     * @throws IOException if reading the file fails
+     */
     boolean next() throws IOException {
-        pos = 0;
+        len = 0;
         boolean anyRead = false;
         while(true) {
             if (pos == lim) {
@@ -73,6 +93,10 @@ final class CsvReader {
         return true;
     }
     
+    /**
+     * Finds where each field of the current line starts and ends.
+     * Saves the positions in fieldStarts and fieldEnds (end is exclusive).
+     */
     void split() {
         numOfFields = 0;
         int start = 0;
@@ -91,4 +115,16 @@ final class CsvReader {
             }
         }
     }
+    // for testing    
+    /**
+     * Returns one field of the current line as text.
+     * Creates a new String on every call, so avoid it in loops over large files.
+     *
+     * @param i index of the field, starting from 0
+     * @return text of the field, decoded as UTF-8
+     */
+    String field(int i) {
+        return new String(line, fieldStarts[i], fieldEnds[i] - fieldStarts[i], StandardCharsets.UTF_8);
+    }
+
 }
