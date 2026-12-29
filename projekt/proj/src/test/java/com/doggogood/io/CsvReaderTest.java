@@ -5,6 +5,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
@@ -129,6 +130,40 @@ public class CsvReaderTest {
         assertEquals("b", r.field(1));
         assertEquals("c", r.field(2));
         assertEquals(3, r.numOfFields);
+        assertFalse(r.next());
+    }
+
+    @Test
+    void should_ReadDecimals() throws IOException {
+        // Given
+        CsvReader r = reader("21.37;67.42\n");
+
+        // Then
+        assertTrue(r.next());
+        assertEquals(2137, r.decimal(0, 2));
+        assertEquals(67420, r.decimal(1, 3));
+        assertFalse(r.next());
+    }
+
+    @Test
+    void should_ThrowException_WhenFieldIsEmpty() throws IOException {
+        // Given
+        CsvReader r = reader(";;\n");
+
+        // Then
+        assertTrue(r.next());
+        assertThrows(NumberFormatException.class, () -> r.decimal(0, 2));
+        assertFalse(r.next());
+    }
+
+    @Test
+    void should_ThrowException_WhenFieldIsNotANumber() throws IOException {
+        // Given
+        CsvReader r = reader("abc\n");
+
+        // Then
+        assertTrue(r.next());
+        assertThrows(NumberFormatException.class, () -> r.decimal(0, 2));
         assertFalse(r.next());
     }
 }

@@ -126,6 +126,46 @@ final class CsvReader {
             }
         }
     }
+    /**
+     * Reads a field as a decimal number multiplied by 10^places.
+     * For example, 21.37 with 2 places gives 2137, and 67.42 with 3 places gives 67420.
+     *
+     * @param i index of field, starting from 0
+     * @param places number of digits after the dot
+     * @return the number as an int
+     */
+
+    int decimal(int i, int places) {
+        int value = 0;
+        int decimals = 0;
+        boolean afterDecimal = false;
+        if (fieldStarts[i] == fieldEnds[i]) {
+            throw new NumberFormatException("empty field in line: " + lineNo);
+        }
+        for (int j = fieldStarts[i]; j < fieldEnds[i]; j++) {
+            if (line[j] == '.') {
+                afterDecimal = true;
+                continue;
+            }
+            // Count number of decimal places 
+            if (afterDecimal) {
+                if (decimals == places) {
+                    break;
+                }
+                decimals++;
+            }
+            if (line[j] < '0' || line[j] > '9') {
+                throw new NumberFormatException("not a number: " + field(i) + " in line: " + lineNo);
+            }
+            value = value * 10 + (line[j] - '0');
+        }
+        // Add 0s at the end to reach desired lenght
+        while (decimals < places) {
+            value *= 10;
+            decimals++;
+        }
+        return value;
+    }
     // for testing    
     /**
      * Returns one field of the current line as text.
