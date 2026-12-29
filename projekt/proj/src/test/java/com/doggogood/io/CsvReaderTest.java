@@ -78,5 +78,57 @@ public class CsvReaderTest {
         assertEquals(2, r.numOfFields);
         assertFalse(r.next());
     }
+    
+    @Test
+    void should_RemoveQuotes() throws IOException {
+        // Given
+        CsvReader r = reader("\"a\";\"b\"\n");
 
+        // Then
+        assertTrue(r.next());
+        assertEquals("a", r.field(0));
+        assertEquals("b", r.field(1));
+        assertEquals(2, r.numOfFields);
+        assertFalse(r.next());
+    }
+
+    @Test
+    void should_KeepSemicolonsInsideQuotes() throws IOException {
+        // Given
+        CsvReader r = reader("\"a;b\";\"c\"\n");
+
+        // Then
+        assertTrue(r.next());
+        assertEquals("a;b", r.field(0));
+        assertEquals("c", r.field(1));
+        assertEquals(2, r.numOfFields);
+        assertFalse(r.next());
+    }
+
+    @Test
+    void should_ReadEmptyQuotedField() throws IOException {
+        // Given
+        CsvReader r = reader("\"\";a\n");
+
+        // Then
+        assertTrue(r.next());
+        assertEquals("", r.field(0));
+        assertEquals("a", r.field(1));
+        assertEquals(2, r.numOfFields);
+        assertFalse(r.next());
+    }
+
+    @Test
+    void should_ReadMixedQuotedAndUnquoted() throws IOException {
+        // Given
+        CsvReader r = reader("a;\"b\";c\n");
+        
+        // Then
+        assertTrue(r.next());
+        assertEquals("a", r.field(0));
+        assertEquals("b", r.field(1));
+        assertEquals("c", r.field(2));
+        assertEquals(3, r.numOfFields);
+        assertFalse(r.next());
+    }
 }

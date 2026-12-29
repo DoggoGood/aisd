@@ -100,16 +100,27 @@ final class CsvReader {
     void split() {
         numOfFields = 0;
         int start = 0;
+        boolean inQuotes = false;
         for (int i = 0; i <= len; i++) {
-            // splits on ; or at the end of a line
-            if (i == len || line[i] == ';') {
+            if (i < len && line[i] == '"') {
+                inQuotes = !inQuotes;
+            }
+            // splits on ; outside quotes or at the end of a line
+            if (i == len || (line[i] == ';' && !inQuotes)) {
                 // if needed resize
                 if (numOfFields == fieldStarts.length) {
                     fieldStarts = Arrays.copyOf(fieldStarts, fieldStarts.length * 2);
                     fieldEnds = Arrays.copyOf(fieldEnds, fieldEnds.length * 2);
                 }
-                fieldStarts[numOfFields] = start;
-                fieldEnds[numOfFields] = i;
+                int from = start;
+                int to = i;
+                // Remove quotes if needed
+                if (to - from >= 2 && line[from] == '"' && line[to - 1] == '"') {
+                    from++;
+                    to--;
+                }
+                fieldStarts[numOfFields] = from;
+                fieldEnds[numOfFields] = to;
                 start = i + 1;
                 numOfFields++;
             }
