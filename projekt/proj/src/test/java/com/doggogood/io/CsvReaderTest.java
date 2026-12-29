@@ -21,7 +21,7 @@ public class CsvReaderTest {
         Files.writeString(f, content);
         return new CsvReader(f.toFile());
     }
- 
+
     @Test
     void should_ReadLinesOneByOne() throws IOException {
         // Given
@@ -79,7 +79,24 @@ public class CsvReaderTest {
         assertEquals(2, r.numOfFields);
         assertFalse(r.next());
     }
-    
+
+    @Test
+    void should_KeepNewLineInsideQuotes() throws IOException {
+        // Given
+        CsvReader r = reader("\"a\nb\";c\nd;e\n");
+
+        // Then
+        assertTrue(r.next());
+        assertEquals("a\nb", r.field(0));
+        assertEquals("c", r.field(1));
+        assertEquals(2, r.numOfFields);
+        assertTrue(r.next());
+        assertEquals("d", r.field(0));
+        assertEquals("e", r.field(1));
+        assertEquals(2, r.numOfFields);
+        assertFalse(r.next());
+    }
+
     @Test
     void should_RemoveQuotes() throws IOException {
         // Given
@@ -123,7 +140,7 @@ public class CsvReaderTest {
     void should_ReadMixedQuotedAndUnquoted() throws IOException {
         // Given
         CsvReader r = reader("a;\"b\";c\n");
-        
+
         // Then
         assertTrue(r.next());
         assertEquals("a", r.field(0));

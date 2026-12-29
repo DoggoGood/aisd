@@ -46,6 +46,7 @@ final class CsvReader {
     boolean next() throws IOException {
         len = 0;
         boolean anyRead = false;
+        boolean inQuotes = false;
         while(true) {
             if (pos == lim) {
                 lim = in.read(buf, 0, buf.length);
@@ -62,7 +63,11 @@ final class CsvReader {
             }
             anyRead = true;
             int start = pos;
-            while (pos < lim && buf[pos] != '\n') {
+            // move pos to the end of row, the next \n that is not in quotes or to the end of buf
+            while (pos < lim && (buf[pos] != '\n' || inQuotes)) {
+                if (buf[pos] == '"') {
+                    inQuotes = !inQuotes;
+                }
                 pos++;
             }
             int n = pos - start;
